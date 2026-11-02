@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Une application vierge offrant un espace simple et personnalisable, prêt à accueillir vos contenus et fonctionnalités.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
