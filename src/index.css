@@ -1,1 +1,75 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --color-rouge: #e8132e;
+  --color-rouge-deep: #b00a20;
+  --color-rouge-soft: #fde8eb;
+  --color-vert: #00a656;
+  --color-vert-deep: #00743c;
+  --color-vert-soft: #e2f6ea;
+  --color-bleu: #2340ff;
+  --color-bleu-deep: #1328c4;
+  --color-bleu-soft: #e6eaff;
+  --color-ink: #0c1020;
+  --color-paper: #f6f4ef;
+  --color-line: #e4e1da;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@layer base {
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media screen {
+    body {
+      background: #23262f;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: #fff;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media screen {
+    .page {
+      margin: 0 auto 28px;
+      box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.25),
+        0 18px 50px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
