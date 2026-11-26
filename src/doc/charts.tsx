@@ -23,7 +23,7 @@ export function Donut({
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#F1EFEA" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#E7E9F2" strokeWidth={stroke} />
           {data.map((d) => {
             const len = (d.value / total) * c
             const el = (
@@ -134,7 +134,7 @@ export function HBars({
           <div className="shrink-0 text-[9.2px] font-medium leading-[1.25] text-ink/80" style={{ width: labelWidth }}>
             {d.label}
           </div>
-          <div className="relative flex-1 rounded-full bg-[#ECE9E2]" style={{ height: barHeight }}>
+          <div className="relative flex-1 rounded-full bg-[#E7E9F2]" style={{ height: barHeight }}>
             <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${(d.value / m) * 100}%`, background: d.color }} />
           </div>
           <div className="tnum w-[54px] shrink-0 text-right text-[9.4px] font-bold text-ink">{d.display ?? d.value}</div>
@@ -348,14 +348,26 @@ export function RampChart({ width = 330, height = 170 }: { width?: number; heigh
 }
 
 /** 10×10 dot grid: share of hens laying each day. */
-export function DotMatrix({ value = 85, color = HEX.bleu, size = 12, gap = 4 }: { value?: number; color?: string; size?: number; gap?: number }) {
+export function DotMatrix({
+  value = 85,
+  color = HEX.bleu,
+  empty = '#DDE0EC',
+  size = 12,
+  gap = 4,
+}: {
+  value?: number
+  color?: string
+  empty?: string
+  size?: number
+  gap?: number
+}) {
   return (
     <div className="grid w-max grid-cols-10" style={{ gap }}>
       {Array.from({ length: 100 }, (_, i) => (
         <span
           key={i}
           className="block rounded-[45%_45%_48%_48%/58%_58%_42%_42%]"
-          style={{ width: size, height: size * 1.22, background: i < value ? color : '#E9E6DF' }}
+          style={{ width: size, height: size * 1.22, background: i < value ? color : empty }}
         />
       ))}
     </div>

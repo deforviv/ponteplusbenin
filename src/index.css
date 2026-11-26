@@ -16,8 +16,9 @@
   --color-bleu-deep: #1328c4;
   --color-bleu-soft: #e6eaff;
   --color-ink: #0c1020;
-  --color-paper: #f6f4ef;
-  --color-line: #e4e1da;
+  --color-paper: #f3f4f9;
+  --color-mist: #eef0ff;
+  --color-line: #e3e5ee;
 }
 
 @page {
