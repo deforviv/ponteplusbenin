@@ -36,14 +36,27 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  @media screen {
-    body {
-      background: #23262f;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
   }
 }
 
 @layer components {
+  /* Dark desk behind the A4 sheets of the printable document. */
+  @media screen {
+    .doc-screen {
+      min-height: 100vh;
+      background: #23262f;
+      padding: 40px 0;
+    }
+  }
+
   .page {
     position: relative;
     width: 210mm;

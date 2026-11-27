@@ -1,10 +1,12 @@
 {
-  "description": "Une application vierge offrant un espace simple et personnalisable, prêt à accueillir vos contenus et fonctionnalités.",
+  "description": "PONTE PLUS BÉNIN, ferme moderne de poules pondeuses à Parakou : œufs frais livrés chaque semaine aux ménages, boutiques, restaurants et boulangeries. Commande par WhatsApp.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
-  }
+  },
+  "title": "Ponte Plus Bénin — Œufs frais à Parakou",
+  "language": "fr"
 }

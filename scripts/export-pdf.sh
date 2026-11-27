@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 # Prints the document served by the running dev server to an A4 PDF.
-# Usage: pnpm pdf [url]   (default: http://localhost:3000/)
+# Usage: pnpm pdf [url]   (default: http://localhost:3000/document)
 set -eu
 
-URL="${1:-http://localhost:${PORT:-3000}/}"
+URL="${1:-http://localhost:${PORT:-3000}/document}"
 OUT="output/PONTE-PLUS-BENIN.pdf"
 
 mkdir -p output public
