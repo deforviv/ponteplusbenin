@@ -9,16 +9,13 @@ export const CONTACT = {
   city: 'Parakou, Nord-Bénin',
 }
 
-export const PLATEAU_PRICE = 2200
-
 export const whatsappUrl = (text: string) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`
 
-export const PDF_URL = `${import.meta.env.BASE_URL}PONTE-PLUS-BENIN.pdf`
+export const WA_HELLO = 'Bonjour PONTE PLUS BÉNIN, je souhaite commander des œufs.'
 
 export const NAV = [
   { to: '/', label: 'Accueil' },
-  { to: '/la-ferme', label: 'La ferme' },
-  { to: '/nos-oeufs', label: 'Nos œufs' },
-  { to: '/qualite', label: 'Qualité & santé' },
-  { to: '/le-projet', label: 'Le projet' },
+  { to: '/services', label: 'Nos services' },
+  { to: '/notre-ferme', label: 'Notre ferme' },
+  { to: '/qualite', label: 'Qualité' },
 ]
