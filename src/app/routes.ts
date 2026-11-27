@@ -7,7 +7,8 @@ import Order from '../site/pages/Order'
 import Quality from '../site/pages/Quality'
 import Services from '../site/pages/Services'
 
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+// Publishing sets BASE_URL to the full site address (https://….figma.site/); the router needs only its path.
+const basename = new URL(import.meta.env.BASE_URL, window.location.href).pathname.replace(/\/$/, '') || '/'
 
 export const router = createBrowserRouter(
   [
