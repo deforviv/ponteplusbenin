@@ -1,248 +1,214 @@
-import { ArrowUpRight, Clock, Egg, Heart, MessageCircle, Phone, ShieldCheck, Sparkles, Stethoscope, Sun, Truck, Wallet } from 'lucide-react'
-import { img } from '../../doc/assets'
+import { MessageCircle, Phone } from 'lucide-react'
 import { CONTACT, WA_HELLO, whatsappUrl } from '../config'
 import { SERVICES } from '../data'
-import {
-  Accent,
-  Badge,
-  Btn,
-  Container,
-  CtaBand,
-  FloatChip,
-  GlassCard,
-  Glow,
-  IconTile,
-  Lead,
-  Photo,
-  PhotoHero,
-  Section,
-  SectionHead,
-  ServiceCard,
-  TextLink,
-  Title,
-  type TileTone,
-} from '../ui'
+import { Banner, Btn, ColorCard, Container, CtaBand, Eyebrow, Facts, Heading, HeroSlider, Lead, Section, SectionHead, Split, TextLink, Tile, type Slide } from '../ui'
 
-
-const PROMISES: { icon: typeof Egg; t: string; d: string; tone: TileTone }[] = [
-  { icon: Sparkles, t: 'Fraîcheur', d: 'Vos œufs sont ramassés trois fois par jour et vous sont livrés en moins de 24 heures.', tone: 'blue' },
-  { icon: ShieldCheck, t: 'Hygiène', d: 'Pédiluve, accès limité, litière toujours sèche : nos règles de biosécurité s’appliquent chaque jour.', tone: 'pink' },
-  { icon: Stethoscope, t: 'Santé des poules', d: 'Un vétérinaire suit nos poules et les vaccine contre les maladies les plus fréquentes.', tone: 'green' },
-  { icon: Sun, t: 'Bien-être', d: 'Un poulailler aéré et ombragé, pensé pour le climat chaud de Parakou.', tone: 'peach' },
+const SLIDES: Slide[] = [
+  {
+    image: 'hero-home',
+    alt: 'Une femme marche vers le poulailler au lever du soleil, un panier d’œufs à la main',
+    pos: 'center 45%',
+    mobilePos: '72% center',
+    eyebrow: 'Ferme avicole · Parakou',
+    title: 'Des œufs frais, de notre ferme à votre table.',
+    text: 'Ramassés trois fois par jour, triés à la main et livrés chez vous en moins de 24 heures.',
+    cta: { label: 'Commander', to: '/commander' },
+  },
+  {
+    image: 'new-farm-morning',
+    alt: 'Des poules en liberté devant le poulailler, dans la lumière du matin',
+    pos: 'center 60%',
+    mobilePos: '62% center',
+    eyebrow: 'Notre ferme',
+    title: 'Des poules élevées avec soin, au grand air du Nord.',
+    text: 'Un poulailler pensé pour la chaleur, une alimentation équilibrée et un suivi vétérinaire régulier.',
+    cta: { label: 'Découvrir la ferme', to: '/notre-ferme' },
+  },
+  {
+    image: 'cover',
+    alt: 'Des plateaux d’œufs frais posés sur de la paille',
+    pos: 'center 40%',
+    eyebrow: 'Nos œufs',
+    title: 'Des plateaux de 30 œufs propres, intacts et triés.',
+    text: 'Seuls les plus beaux œufs vous sont vendus : chaque œuf fêlé ou sale est mis de côté.',
+    cta: { label: 'Nos services', to: '/services' },
+  },
+  {
+    image: 'breakfast',
+    alt: 'Une table de petit-déjeuner garnie d’œufs, de pain et de fruits',
+    pos: 'center 55%',
+    eyebrow: 'Pour vous',
+    title: 'Pour votre famille, votre boutique ou votre restaurant.',
+    text: 'Vente à la ferme, livraison au rythme de votre activité ou commande régulière : c’est vous qui choisissez.',
+    cta: {
+      label: 'Commander sur WhatsApp',
+      href: whatsappUrl(WA_HELLO),
+      external: true,
+    },
+  },
 ]
 
-const STEPS = [
-  { t: 'Choisissez vos plateaux', d: 'Indiquez le nombre de plateaux de 30 œufs et la fréquence qui vous conviennent.' },
-  { t: 'Envoyez votre commande', d: 'Votre commande part sur WhatsApp en un clic. Vous préférez parler ? Appelez-nous.' },
-  { t: 'Recevez vos œufs', d: 'Nous vous livrons tôt le matin ou en fin de journée, et vous payez à la livraison.' },
+const AUDIENCES = [
+  {
+    image: 'family',
+    alt: 'Une mère et sa fille écalent des œufs durs à la maison',
+    pos: 'center 30%',
+    tone: 'terre' as const,
+    eyebrow: 'Vous êtes une famille',
+    title: 'Vos œufs du quotidien',
+    text: 'Des plateaux frais livrés chez vous, ou à retirer à la ferme.',
+    to: '/services#oeufs',
+  },
+  {
+    image: 'maquis',
+    alt: 'Un cuisinier prépare des œufs au feu de bois dans un maquis',
+    pos: '30% center',
+    tone: 'noir' as const,
+    eyebrow: 'Vous tenez un restaurant',
+    title: 'Restaurants, maquis et hôtels',
+    text: 'Une livraison sur commande, calée sur votre service.',
+    to: '/services#professionnels',
+  },
+  {
+    image: 'prospecting',
+    alt: 'Poignée de main entre un livreur et une commerçante devant sa boutique',
+    pos: '40% center',
+    tone: 'sable' as const,
+    eyebrow: 'Vous tenez une boutique',
+    title: 'Boutiques et supérettes',
+    text: 'Vos rayons réapprovisionnés deux fois par semaine.',
+    to: '/services#professionnels',
+  },
+  {
+    image: 'reseller',
+    alt: 'Une revendeuse porte des plateaux d’œufs sur la tête au marché',
+    pos: 'center 25%',
+    tone: 'sauge-clair' as const,
+    eyebrow: 'Vous êtes revendeuse',
+    title: 'Achat direct à la ferme',
+    text: 'Venez chercher vos plateaux chez nous, à Parakou.',
+    to: '/services#ferme',
+  },
 ]
 
 export default function Home() {
   return (
     <>
-      <PhotoHero
-        image="hero-home"
-        alt="Une fermière porte un panier d'œufs frais au lever du soleil, devant le poulailler"
-        pos="center"
-        mobilePos="74% center"
-        badge="Ferme avicole à Parakou, Nord-Bénin"
-        title={
-          <>
-            Des œufs frais, <Accent light>livrés chez vous.</Accent>
-          </>
-        }
-        lead="Nous élevons nos poules à Parakou et vous apportons des œufs frais, propres et triés : chez vous, dans votre boutique, votre restaurant ou votre boulangerie."
-        actions={
-          <>
-            <Btn to="/commander" variant="light">
-              Commander mes œufs
-            </Btn>
-            <Btn to="/services" variant="glass">
-              Nos services
-            </Btn>
-          </>
-        }
-        aside={
-          <div className="glass-dark flex w-[300px] items-center gap-3 rounded-[24px] p-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-[16px] bg-white/20">
-              <Clock size={22} />
-            </span>
-            <div className="flex-1">
-              <div className="text-[15px] font-semibold">Du nid à votre table</div>
-              <div className="text-[13px] text-white/75">en moins de 24 heures</div>
-            </div>
-            <ArrowUpRight size={18} className="text-white/70" />
-          </div>
-        }
-        features={[
-          { icon: Sparkles, title: 'Fraîcheur garantie', sub: 'Ramassés trois fois par jour' },
-          { icon: ShieldCheck, title: 'Tri rigoureux', sub: 'Seuls les œufs intacts' },
-          { icon: Truck, title: 'Livraison', sub: 'Tôt le matin ou en fin de journée' },
-          { icon: Wallet, title: 'Paiement', sub: 'À la livraison' },
-        ]}
-      />
+      <HeroSlider size="home" label="Ponte Plus Bénin · Œufs frais à Parakou" slides={SLIDES} />
 
-      <Section tone="dawn">
-        <Glow className="-left-40 top-10 size-[420px]" color="#9db0ff" />
-        <Glow className="-right-40 bottom-0 size-[420px]" color="#ffc9a8" />
-        <Container className="relative">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead
-              badge="Nos services"
-              title={
-                <>
-                  Tout ce qu'il vous faut, <Accent>du nid à votre table.</Accent>
-                </>
-              }
-              lead="Que vous soyez une famille, un commerçant, un restaurateur ou un jardinier, nous avons une offre pensée pour vous."
-            />
-            <Btn to="/services" variant="outline">
-              Tous nos services
-            </Btn>
+      <Section>
+        <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div>
+            <Eyebrow className="opacity-70">Bienvenue</Eyebrow>
+            <Heading className="mt-4">Une ferme avicole au service de Parakou et de ses habitants.</Heading>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
-              <ServiceCard key={s.id} image={s.image} title={s.title} to={`/services#${s.id}`}>
-                {s.text}
-              </ServiceCard>
+          <div className="lg:pt-10">
+            <Lead>
+              Chez Ponte Plus Bénin, nous élevons nos poules pondeuses avec soin et vous proposons des œufs frais, propres et triés. Que vous cuisiniez pour votre famille ou pour
+              vos clients, nous vous livrons aux heures fraîches, ou vous accueillons directement à la ferme.
+            </Lead>
+            <TextLink to="/notre-ferme" className="mt-9">
+              Découvrir notre ferme
+            </TextLink>
+          </div>
+        </Container>
+      </Section>
+
+      <Section tone="pierre">
+        <Container>
+          <SectionHead eyebrow="Pour chacun" title="Une offre adaptée à vos besoins." action={<TextLink to="/services">Tous nos services</TextLink>} />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {AUDIENCES.map((a) => (
+              <ColorCard key={a.title} {...a} ratio="aspect-[4/5]" />
             ))}
           </div>
         </Container>
       </Section>
 
-      <Section>
-        <Glow className="left-1/3 top-1/3 size-[520px]" color="#c3b6ff" />
-        <Container className="relative">
-          <GlassCard className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
-            <div>
-              <Badge>Notre engagement</Badge>
-              <Title className="mt-5">
-                Des œufs <Accent>irréprochables</Accent>, chaque jour.
-              </Title>
-              <Lead className="mt-5">Vous méritez des œufs frais, propres et sains. Voici ce que nous faisons pour vous les garantir.</Lead>
-              <ul className="mt-9 space-y-5">
-                {PROMISES.map((p) => (
-                  <li key={p.t} className="flex gap-4">
-                    <IconTile icon={p.icon} tone={p.tone} />
-                    <div>
-                      <div className="text-[16.5px] font-semibold tracking-[-0.01em]">{p.t}</div>
-                      <p className="mt-1 text-[14.5px] leading-[1.6] text-night/65">{p.d}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-9">
-                <TextLink to="/qualite">Découvrir notre démarche qualité</TextLink>
-              </div>
-            </div>
-            <div className="relative min-h-[460px]">
-              <Photo name="sorting" alt="Tri des œufs frais en plateaux" className="absolute inset-0 bottom-16 right-10" />
-              <Photo
-                name="breakfast"
-                alt="Une famille partage un petit déjeuner aux œufs"
-                className="absolute bottom-0 right-0 h-[180px] w-[220px] border-[6px] border-white shadow-[0_20px_40px_-20px_rgb(11_16_51/0.5)]"
-                rounded="rounded-[24px]"
-              />
-              <FloatChip icon={ShieldCheck} tone="green" title="Œufs propres et intacts" sub="Les seuls que nous vendons" className="left-4 top-6" />
-              <FloatChip icon={Heart} tone="pink" title="Pour toute la famille" sub="Une protéine du quotidien" className="bottom-24 left-6 hidden sm:flex" />
-            </div>
-          </GlassCard>
-        </Container>
-      </Section>
+      <Banner image="henhouse" alt="Le poulailler de la ferme, à l’ombre des arbres" pos="center 55%">
+        <Eyebrow className="opacity-70">Notre ferme</Eyebrow>
+        <Heading size="md" as="h2" className="mt-4">
+          Un poulailler pensé pour le climat du Nord-Bénin.
+        </Heading>
+        <Lead className="mt-5">Orienté est-ouest, ombragé par les arbres, aéré par un grillage et couvert de tôles : vos poules y pondent au calme, à l’abri de la chaleur.</Lead>
+        <TextLink to="/notre-ferme" className="mt-8">
+          Visiter la ferme
+        </TextLink>
+      </Banner>
 
-      <Section tone="aurora">
-        <Container className="relative">
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-            <SectionHead
-              light
-              badge="Commander"
-              title={
-                <>
-                  Commander, <Accent light>c'est simple.</Accent>
-                </>
-              }
-              lead="Trois étapes suffisent pour recevoir vos œufs frais."
-            />
-            <img
-              src={img('icon-chat')}
-              alt=""
-              aria-hidden
-              loading="lazy"
-              className="animate-float hidden size-[200px] rounded-[44px] object-cover shadow-[0_30px_60px_-30px_rgb(11_16_51/0.6)] lg:block"
-            />
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <GlassCard key={s.t} dark className="p-7">
-                <div className="serif-accent text-[56px] leading-none text-white/90">0{i + 1}</div>
-                <h3 className="mt-6 text-[20px] font-semibold tracking-[-0.02em]">{s.t}</h3>
-                <p className="mt-2 text-[15px] leading-[1.65] text-white/75">{s.d}</p>
-              </GlassCard>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Btn to="/commander" variant="light">
-              Commander maintenant
-            </Btn>
-            <Btn href={whatsappUrl(WA_HELLO)} external variant="glass" icon={MessageCircle}>
-              Écrire sur WhatsApp
-            </Btn>
-          </div>
-        </Container>
-      </Section>
+      <Split image="hands-eggs" alt="Des mains tiennent trois œufs frais ramassés au nid" pos="center 40%" tone="blanc">
+        <Eyebrow className="opacity-70">Qualité</Eyebrow>
+        <Heading className="mt-4">La fraîcheur, ça se garantit.</Heading>
+        <Lead className="mt-5">Chaque jour, nous suivons les mêmes gestes pour que vous receviez des œufs du jour, propres et intacts.</Lead>
+        <Facts className="mt-9" items={['Trois ramassages par jour', 'Du nid à votre table en moins de 24 heures', 'Seuls les œufs propres et intacts sont vendus']} />
+        <Btn to="/qualite" variant="outline" className="mt-10">
+          Notre engagement qualité
+        </Btn>
+      </Split>
 
       <Section>
         <Container>
-          <div className="relative overflow-hidden rounded-[32px]">
-            <Photo
-              name="farmer"
-              alt="Le promoteur de la ferme tient un plateau d'œufs frais devant le poulailler"
-              className="aspect-[4/5] sm:aspect-[16/9]"
-              rounded="rounded-[32px]"
-              pos="center 28%"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-night/60 via-night/10 to-transparent sm:bg-gradient-to-r sm:from-night/55 sm:via-transparent" />
-            <GlassCard dark className="absolute inset-x-4 bottom-4 p-6 text-white sm:inset-x-auto sm:bottom-8 sm:left-8 sm:max-w-[460px] sm:p-8">
-              <Badge light>Notre ferme</Badge>
-              <Title size="md" className="mt-4">
-                Une ferme moderne, <Accent light>à Parakou.</Accent>
-              </Title>
-              <p className="mt-3 text-[15px] leading-[1.65] text-white/80">
-                Un poulailler adapté au climat, une alimentation complète, une eau toujours propre et une équipe attentive : découvrez où naissent vos œufs.
-              </p>
-              <div className="mt-6">
-                <Btn to="/notre-ferme" variant="light">
-                  Visiter notre ferme
-                </Btn>
-              </div>
-            </GlassCard>
-          </div>
-        </Container>
-      </Section>
-
-      <section className="pb-24">
-        <Container>
-          <CtaBand
-            image="cta-nest"
-            title={
-              <>
-                Prêt à goûter <Accent light>la différence ?</Accent>
-              </>
-            }
-            lead="Commandez vos œufs frais en quelques secondes sur WhatsApp, ou appelez-nous directement."
-            actions={
-              <>
-                <Btn to="/commander" variant="light">
-                  Commander
-                </Btn>
-                <Btn href={`tel:${CONTACT.phones[0].tel}`} variant="glass" icon={Phone}>
-                  Nous appeler
-                </Btn>
-              </>
-            }
+          <SectionHead
+            eyebrow="Nos services"
+            title="Tout ce que la ferme vous propose."
+            text="Des œufs en plateaux, une livraison adaptée aux professionnels et des produits de la ferme pour vos jardins et vos cuisines."
+            action={<TextLink to="/services">Voir le détail</TextLink>}
           />
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s) => (
+              <Tile key={s.id} icon={s.icon} tone={s.tone} title={s.title} text={s.text} to={`/services#${s.id}`} />
+            ))}
+          </div>
         </Container>
-      </section>
+      </Section>
+
+      <Split image="mobile-money" alt="Une commerçante montre son téléphone en tenant un plateau d’œufs" pos="center 35%" tone="nuit" reverse>
+        <Eyebrow className="opacity-70">Commander</Eyebrow>
+        <Heading className="mt-4">Commander, c’est simple.</Heading>
+        <ol className="mt-10 space-y-8">
+          {[
+            {
+              t: 'Vous choisissez',
+              d: 'Le nombre de plateaux, votre rythme et le moment de livraison, sur notre page de commande.',
+            },
+            {
+              t: 'Vous envoyez',
+              d: 'WhatsApp s’ouvre avec votre message déjà prêt : il ne vous reste qu’à l’envoyer.',
+            },
+            {
+              t: 'Vous recevez',
+              d: 'Nous vous livrons tôt le matin ou en fin de journée. Vous payez à la livraison.',
+            },
+          ].map((s, i) => (
+            <li key={s.t} className="grid grid-cols-[48px_1fr] gap-4 border-t border-white/20 pt-6">
+              <span className="tnum text-[13px] font-semibold tracking-[0.16em] text-white/60">0{i + 1}</span>
+              <div>
+                <h3 className="text-[21px] font-light tracking-[-0.01em]">{s.t}</h3>
+                <p className="mt-2 text-[15px] leading-[1.65] text-white/75">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <Btn to="/commander" variant="light">
+            Commander
+          </Btn>
+          <TextLink href={`tel:${CONTACT.phones[0].tel}`}>Appeler la ferme</TextLink>
+        </div>
+      </Split>
+
+      <CtaBand
+        eyebrow="Une envie d’œufs frais ?"
+        title="Écrivez-nous, nous vous répondons rapidement."
+        text="Une question, une commande, un passage à la ferme : nous sommes joignables par téléphone et sur WhatsApp."
+      >
+        <Btn href={whatsappUrl(WA_HELLO)} external variant="dark" icon={MessageCircle}>
+          WhatsApp
+        </Btn>
+        <Btn href={`tel:${CONTACT.phones[0].tel}`} variant="outline" icon={Phone}>
+          Appeler
+        </Btn>
+      </CtaBand>
     </>
   )
 }
